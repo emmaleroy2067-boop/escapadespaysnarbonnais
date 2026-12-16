@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Escapades en Pays Narbonnais, proposition visibilité en ligne</title>
+<meta name="claude:search" content="Proposition de visibilité en ligne pour le guide Escapades en Pays Narbonnais : refonte du site, référencement Google, présence dans les IA, versions étrangères et composeur d'escapade. Présentation animée en diapositives avec données de recherche, options expliquées simplement, packs et configurateur de budget.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#F85A20;--noir:#140906;--orange:#F85A20;--creme:#FFF6F0;--brique:#C03A14;--filet:#E6DCD4;--sable:#dec6b2;--noisette:#7A4A36;--vert:#2E7D4F;--head:'Sora',system-ui,sans-serif;--body:'Lato',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:var(--noir);font-family:var(--body);color:var(--noir)}
+#deck{display:flex;height:100vh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.slide{min-width:100%;height:100vh;scroll-snap-align:start;padding:6vh 7vw 10vh;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;position:relative}
+.light{background:#fff}.cream{background:var(--creme)}
+.dark{background:radial-gradient(900px 500px at 85% 0%,rgba(248,90,32,.35),transparent 60%),var(--noir);color:var(--creme)}
+.cover{background:radial-gradient(1100px 600px at 80% 100%,rgba(248,90,32,.5),transparent 60%),var(--noir);color:var(--creme)}
+.kick{font:700 12px var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+h1{font:800 clamp(32px,5vw,62px)/1.07 var(--head)}
+h2{font:700 clamp(22px,2.9vw,38px)/1.15 var(--head);margin-bottom:18px}
+h3{font:700 16px var(--head);margin-bottom:6px}
+p,li{font-size:clamp(13px,1.25vw,16px);line-height:1.45}
+.sub{font-size:clamp(15px,1.6vw,20px);margin-top:16px;max-width:48ch;opacity:.9}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{border:1px solid var(--filet);border-radius:14px;padding:16px;background:#fff}
+.dark .card,.cover .card{background:rgba(255,246,240,.07);border-color:rgba(255,246,240,.18)}
+.card.hl{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}
+.big{font:800 clamp(28px,3.4vw,46px)/1 var(--head);color:var(--ac)}
+.big small{font:700 13px var(--head);color:inherit;opacity:.7}
+.small{font-size:13px;opacity:.78;margin-top:5px;line-height:1.4}
+.tag{display:inline-block;font:700 11px var(--head);padding:3px 9px;border-radius:99px;background:var(--ac2,var(--ac));color:#fff;margin-bottom:8px}
+.tag.o{background:var(--noir);color:var(--creme)}.tag.g{background:var(--vert)}
+.dark .tag.o{background:var(--creme);color:var(--noir)}
+.i{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--ac2,var(--ac));display:flex;align-items:center;justify-content:center;margin-bottom:10px;color:#fff}
+.ico.s{width:36px;height:36px;border-radius:11px;margin:0}
+.ico.ok{background:var(--vert)}.ico.ko{background:var(--brique)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:var(--creme);border:1px solid var(--filet);font:700 13px var(--head)}
+.dark .pill{background:rgba(255,246,240,.09);border-color:rgba(255,246,240,.2)}
+.pill.ok{background:#E8F3EC;border-color:#BFDCC9;color:#1c5a37}.pill.ko{background:#FBE9E3;border-color:#F1C4B6;color:var(--brique)}
+.pill .ico{width:26px;height:26px;border-radius:8px;margin:0}.pill .i{width:16px;height:16px}
+.row{display:grid;grid-template-columns:minmax(110px,26%) 1fr 80px;gap:12px;align-items:center;margin:8px 0;font-size:clamp(12px,1.2vw,15px)}
+.row.p4{grid-template-columns:minmax(110px,26%) 1fr 70px 90px}
+.row b{font:700 14px var(--head);text-align:right}
+.track{height:14px;background:rgba(127,127,127,.18);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--ac2,var(--ac));border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.fill.b{background:var(--brique)}.fill.v{background:var(--vert)}.fill.n{background:var(--noisette)}
+.js .slide:not(.in) .fill{width:0!important}
+.gauge{width:100%;height:12px;background:rgba(255,246,240,.2);border-radius:99px;margin-top:10px;overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--ac2,var(--ac));border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.js .slide:not(.in) .gauge i{width:0!important}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.step{flex:1;min-width:120px;border-radius:14px;padding:12px;background:var(--creme);border:1px solid var(--filet);font:700 13px var(--head);text-align:center}
+.dark .step{background:rgba(255,246,240,.07);border-color:rgba(255,246,240,.18)}
+.step em{font:800 22px var(--head);color:var(--ac);font-style:normal;display:block}
+.seg{display:flex;height:34px;border-radius:99px;overflow:hidden;font:700 12px var(--head);color:#fff}
+.seg div{display:flex;align-items:center;justify-content:center;text-align:center}
+.js .slide:not(.in) .rise{opacity:0;transform:translateY(14px)}
+.rise{transition:opacity .7s ease,transform .7s ease}
+.rise:nth-child(2){transition-delay:.12s}.rise:nth-child(3){transition-delay:.24s}.rise:nth-child(4){transition-delay:.36s}.rise:nth-child(5){transition-delay:.48s}
+details.adv{margin-top:10px;border-top:1px dashed var(--filet);padding-top:8px}
+details.adv summary{cursor:pointer;font:700 13px var(--head);color:var(--ac);list-style:none}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary:after{content:" +"}details.adv[open] summary:after{content:" −"}
+details.adv p{margin-top:6px}
+.cta{background:var(--ac2,var(--ac));color:#fff;border:0;border-radius:99px;padding:10px 20px;font:700 14px var(--head);cursor:pointer}
+.cfg{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.cfg h3{margin:12px 0 8px;display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.cfg h3:first-child{margin-top:0}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--filet);background:#fff;cursor:pointer;font:700 13px var(--head);user-select:none;min-height:40px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip em{font-style:normal;font-weight:400;opacity:.7}
+.chip:has(input:checked){background:var(--ac);border-color:var(--ac);color:#fff}
+.chip:has(input:focus-visible){outline:2px solid var(--noir)}
+.tot{position:sticky;top:0;align-self:start}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{background:#fff;border:1px solid var(--ac);color:var(--ac);border-radius:99px;padding:8px 14px;font:700 12px var(--head);cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.note{font-size:12px;opacity:.7;margin-top:12px;line-height:1.4}
+.nav{position:fixed;bottom:2.2vh;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;z-index:5;background:rgba(20,9,6,.88);padding:6px 12px;border-radius:99px;color:var(--creme);font:700 12px var(--head)}
+.nav button{background:#F85A20;color:#fff;border:0;border-radius:99px;width:32px;height:32px;font-size:15px;cursor:pointer}
+.mk{background:var(--creme);border-radius:12px;padding:12px;display:grid;gap:8px}
+.mk-bar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--filet);border-radius:99px;padding:7px 12px;font-size:13px;color:var(--noisette)}
+.mk-hit{background:#fff;border:1px solid var(--filet);border-radius:8px;padding:10px;display:grid;gap:5px;position:relative}
+.mk-hit i{display:block;height:6px;width:45%;background:var(--ac);border-radius:9px}.mk-hit u{display:block;height:6px;width:80%;background:var(--filet);border-radius:9px}
+.mk-hit.first{border:2px solid var(--ac)}.mk-hit b{position:absolute;right:10px;top:8px;font:800 12px var(--head);color:var(--ac)}
+.mk.dk{background:rgba(255,246,240,.08)}
+.mk-q{justify-self:start;background:rgba(255,246,240,.14);border-radius:14px;padding:8px 12px;font-size:13px;max-width:85%}
+.mk-ans{border:2px solid var(--ac);border-radius:10px;padding:10px 12px;display:grid;gap:2px;background:rgba(248,90,32,.12)}
+.mk-ans b{font:800 15px var(--head)}.mk-ans span{font-size:12px;opacity:.85}.mk-src{font-size:11px;opacity:.6}
+.kpi{background:var(--creme);border-radius:10px;padding:8px;display:grid;gap:2px}.kpi small{font-size:10px;opacity:.7}.kpi b{font:800 22px var(--head)}
+.crv{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s ease}.js .slide:not(.in) .crv{stroke-dashoffset:1}
+.ndl{transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}.js .slide:not(.in) .ndl{transform:rotate(-90deg)!important}
+.lead{font-size:clamp(13px,1.35vw,17px);opacity:.8;max-width:70ch;margin:-8px 0 14px;line-height:1.45}
+.mix>*:nth-child(4n+2){--ac2:#C03A14}.mix>*:nth-child(4n+3){--ac2:#7A4A36}.mix>*:nth-child(4n+4){--ac2:#E8885A}
+.mix .big{color:var(--ac2,var(--ac))}
+.dark .mix>*:nth-child(4n+3){--ac2:#B5694B}
+.rank{display:grid;grid-template-columns:minmax(120px,30%) 1fr 64px;gap:10px;align-items:center;margin:7px 0;font-size:clamp(12px,1.2vw,15px)}
+.lane{position:relative;height:26px;border-radius:99px;background:linear-gradient(90deg,rgba(46,125,79,.18) 0 50%,rgba(127,127,127,.14) 50% 100%)}
+.lane:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px dashed var(--vert)}
+.dot{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ac);transition:left 1.6s cubic-bezier(.2,.8,.2,1);transform:translateX(-50%)}
+.js .slide.in .dot{left:var(--to)!important}
+.legend{display:flex;justify-content:space-between;font:700 11px var(--head);opacity:.7;margin-left:calc(30% + 10px);margin-right:74px}
+.phone{width:min(260px,100%);border-radius:28px;background:var(--noir);padding:12px;margin:auto;color:var(--creme)}
+.phone .scr{background:#fff;color:var(--noir);border-radius:18px;padding:12px;display:grid;gap:8px}
+.phone .day{border-radius:10px;background:var(--creme);padding:8px 10px;font-size:12px;display:grid;gap:2px}
+.phone .day b{font:800 12px var(--head);color:var(--ac)}
+.phone .mail{display:flex;gap:6px}.phone .mail span{flex:1;border:1px solid var(--filet);border-radius:8px;padding:7px;font-size:11px;color:var(--noisette)}
+.phone .mail i{background:var(--ac);color:#fff;border-radius:8px;padding:7px 10px;font:700 11px var(--head);font-style:normal}
+.ok-l li{list-style:none;padding-left:22px;position:relative;margin:5px 0}.ok-l li:before{content:"✓";position:absolute;left:0;color:var(--vert);font-weight:700}
+@media(max-width:800px){.g2,.g3,.g4,.g5,.cfg{grid-template-columns:1fr}.slide{justify-content:flex-start;padding:5vh 6vw 12vh}.row,.row.p4{grid-template-columns:1fr 70px}.row .track{grid-column:1/3;order:3}.row.p4>span.small{display:none}.rank{grid-template-columns:1fr 54px}.rank .lane{grid-column:1/3;order:3}.legend{margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2-8z"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="euro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9a4 4 0 1 0 0 6M8 11h5M8 13.5h5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+<symbol id="qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3M14 21h1"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="17" cy="6" r="2.5"/></symbol>
+<symbol id="tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8z"/><path d="M3 21l6-6"/></symbol>
+</defs></svg>
+<div id="deck">
+
+<section class="slide cover">
+<div class="kick">evelyne · Décembre 2026</div>
+<h1>Escapades en Pays Narbonnais<br>Rendre le guide aussi visible<br>en ligne qu'en papier</h1>
+<p class="sub">Ce que cherchent les visiteurs, comment le site peut les capter, et les options à activer selon vos priorités.</p>
+</section>
+
+<section class="slide dark">
+<div class="kick">Sommaire</div>
+<h2>Cinq temps</h2>
+<div class="grid g5 mix">
+<div class="card rise"><div class="ico"><svg class="i"><use href="#search"/></svg></div><h3>.1 Où vous en êtes</h3><p class="small">Vos atouts, la demande, ce qui bloque</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#star"/></svg></div><h3>.2 Les opportunités</h3><p class="small">Quatre gisements de visiteurs</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#screen"/></svg></div><h3>.3 Le dispositif</h3><p class="small">Refonte, options, accompagnement</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#euro"/></svg></div><h3>.4 Votre budget</h3><p class="small">Deux packs ou le vôtre</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#chart"/></svg></div><h3>.5 Mesure et suite</h3><p class="small">Indicateurs, prochaines étapes</p></div>
+</div>
+</section>
+
+<section class="slide light">
+<div class="kick">.1 Où vous en êtes</div>
+<h2>Un guide reconnu, un site qui commence à décoller</h2>
+<p class="lead">Le contenu est là, la notoriété aussi. Il s'agit maintenant de le rendre visible à ceux qui préparent leur séjour en ligne.</p>
+<div class="grid g4 mix" style="margin-bottom:16px">
+<div class="card rise"><div class="big"><span data-count="30">30</span></div><h3>ans d'existence</h3><p class="small">Une initiative lancée en 1995 par les grands sites du territoire</p></div>
+<div class="card rise"><div class="big"><span data-count="1">1</span><small> million</small></div><h3>de guides diffusés en six ans</h3><p class="small">Aude, Hérault, Pyrénées-Orientales</p></div>
+<div class="card rise"><div class="big">×<span data-count="3">3</span></div><h3>de visites Google depuis juin</h3><p class="small">Environ 840 visites par mois</p></div>
+<div class="card rise"><div class="big"><span data-count="1234">1 234</span></div><h3>recherches où le site apparaît déjà</h3></div>
+</div>
+<h3>Vos forces</h3>
+<div class="pills">
+<span class="pill ok"><span class="ico ok"><svg class="i"><use href="#shield"/></svg></span>Une légitimité que peu de sites ont</span>
+<span class="pill ok"><span class="ico ok"><svg class="i"><use href="#book"/></svg></span>Des fiches pratiques complètes (horaires, tarifs, accès)</span>
+<span class="pill ok"><span class="ico ok"><svg class="i"><use href="#users"/></svg></span>Un réseau de sites membres</span>
+<span class="pill ok"><span class="ico ok"><svg class="i"><use href="#cal"/></svg></span>Des actualités publiées chaque mois</span>
+</div>
+</section>
+
+<section class="slide cream">
+<div class="kick">Comprendre en 1 minute</div>
+<h2>Trois mots pour comprendre comment un visiteur vous trouve</h2>
+<div class="grid g3 mix">
+<div class="card rise"><div class="ico"><svg class="i"><use href="#search"/></svg></div><h3>SEO</h3><p>Être bien placé sur Google, sans payer au clic. On parle aussi de référencement naturel.</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#star"/></svg></div><h3>GEO</h3><p>Être cité par les assistants IA (ChatGPT, Gemini) quand un touriste leur demande quoi faire.</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#chat"/></svg></div><h3>AEO</h3><p>Être la réponse courte que Google affiche en haut de page à une question précise.</p></div>
+</div>
+<p class="note">Les trois reposent sur le même travail : des pages claires, à jour et bien reliées entre elles. C'est ce que propose l'accompagnement sur 12 mois.</p>
+</section>
+
+<section class="slide light">
+<div class="kick">.1 La demande</div>
+<h2>Les visiteurs cherchent exactement ce que le guide présente</h2>
+<p class="lead">Recherches Google par mois en France, sur 80 recherches touristiques du territoire.</p>
+<div id="demand"></div>
+<h3 style="margin-top:14px">Les recherches qui pèsent le plus</h3>
+<div class="pills">
+<span class="pill"><svg class="i"><use href="#wave"/></svg>Gruissan 49 500</span>
+<span class="pill"><svg class="i"><use href="#map"/></svg>Canal du Midi 40 500</span>
+<span class="pill"><svg class="i"><use href="#wave"/></svg>Leucate 27 100</span>
+<span class="pill"><svg class="i"><use href="#star"/></svg>Abbaye de Fontfroide 12 100</span>
+<span class="pill"><svg class="i"><use href="#star"/></svg>Lagrasse 8 100</span>
+<span class="pill"><svg class="i"><use href="#pin"/></svg>Gouffre de Cabrespine 6 600</span>
+</div>
+<p class="note">Source : Semrush, base France, décembre 2026. Une grande partie de ces lieux sont des sites présentés dans le guide.</p>
+</section>
+
+<section class="slide dark">
+<div class="kick">.1 Le paysage</div>
+<h2>Aujourd'hui, d'autres captent cette demande</h2>
+<p class="lead">Visites venues de Google chaque mois, estimation Semrush.</p>
+<div id="compet"></div>
+<p class="note">Sur « visiter Narbonne » et « que faire à Narbonne », la première page est occupée par l'office de tourisme, Aude Tourisme, Tripadvisor et SNCF Connect. Votre place à prendre : l'angle « escapades » et les sites membres, en complément de l'office de tourisme, pas en concurrence.</p>
+</section>
+
+<section class="slide light">
+<div class="kick">.1 Audit du site actuel</div>
+<h2>Google et les IA lisent mal votre site</h2>
+<p class="lead">Notre analyse notée sur 10 : plus la note est haute, mieux Google et les assistants IA comprennent le site.</p>
+<div class="grid g3 mix" style="margin-bottom:16px">
+<div class="card" style="background:var(--noir);color:var(--creme)"><div class="big"><span data-count="3">3</span><small> / 10</small></div><h3>SEO</h3><div class="gauge"><i style="width:30%"></i></div><p class="small">Être trouvé sur Google</p></div>
+<div class="card" style="background:var(--noir);color:var(--creme)"><div class="big"><span data-count="4">4</span><small> / 10</small></div><h3>GEO</h3><div class="gauge"><i style="width:40%"></i></div><p class="small">Être cité par les IA</p></div>
+<div class="card" style="background:var(--noir);color:var(--creme)"><div class="big"><span data-count="3">3</span><small> / 10</small></div><h3>AEO</h3><div class="gauge"><i style="width:30%"></i></div><p class="small">Être la réponse directe</p></div>
+</div>
+<div class="pills">
+<span class="pill ko"><span class="ico ko"><svg class="i"><use href="#alert"/></svg></span>Le contenu du guide 2026-2027 enfermé dans un PDF</span>
+<span class="pill ko"><span class="ico ko"><svg class="i"><use href="#alert"/></svg></span>Aucune FAQ, aucune réponse aux questions des visiteurs</span>
+<span class="pill ko"><span class="ico ko"><svg class="i"><use href="#alert"/></svg></span>Plus de fiche pour l'abbaye de Fontfroide</span>
+<span class="pill ko"><span class="ico ko"><svg class="i"><use href="#alert"/></svg></span>Lien « English » qui ne mène nulle part</span>
+<span class="pill ko"><span class="ico ko"><svg class="i"><use href="#alert"/></svg></span>Agenda limité à un seul lieu, interface en anglais</span>
+<span class="pill ko"><span class="ico ko"><svg class="i"><use href="#alert"/></svg></span>Mentions légales de 2014, rien sur les cookies</span>
+</div>
+<p class="note">Bonne base : site sécurisé (HTTPS), ouvert aux robots des IA, fiches riches en faits précis. Audit réalisé sur 21 pages et 255 adresses, décembre 2026.</p>
+</section>
+
+<section class="slide cream">
+<div class="kick">.1 Avant tout</div>
+<h2>Trois freins à lever tout de suite, sans attendre la refonte</h2>
+<div class="grid g3 mix">
+<div class="card rise"><div class="ico"><svg class="i"><use href="#alert"/></svg></div><div class="big"><span data-count="8">8</span><small> pages invisibles</small></div><h3 style="margin-top:10px">Indexation</h3><p class="small">Les huit thématiques « Nos Escapades », portes d'entrée du guide, sont cachées à Google par un simple réglage.</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#map"/></svg></div><div class="big"><span data-count="30">30</span><small> adresses en erreur</small></div><h3 style="margin-top:10px">Plan du site</h3><p class="small">Le plan envoyé à Google date de 2020. Il ignore les thématiques et pointe vers des pages disparues, dont l'ancienne fiche de Fontfroide.</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#phone"/></svg></div><div class="big"><span data-count="40">40</span><small> / 100 sur mobile</small></div><h3 style="margin-top:10px">Mobile</h3><p class="small">6,2 secondes pour s'afficher et une page qui bouge au chargement. La consigne qui adapte la page au téléphone est absente.</p></div>
+</div>
+<p class="note">Ces trois points se corrigent sur le site actuel en quelques jours : c'est le premier résultat mesurable de l'accompagnement.</p>
+</section>
+
+<section class="slide light">
+<div class="kick">.2 Opportunité 1</div>
+<h2>189 recherches où le site est déjà en page 2</h2>
+<p class="lead">Sur Google, presque tous les clics se font en première page. Ces pages existent déjà : il faut les renforcer pour franchir la ligne.</p>
+<div class="legend"><span>1re place</span><span>Page 1 | Page 2</span><span>20e</span></div>
+<div id="ranks"></div>
+<p class="note">Recherches par mois et place actuelle du site. Semrush, base France, décembre 2026.</p>
+</section>
+
+<section class="slide dark">
+<div class="kick">.2 Opportunité 2</div>
+<h2>Des recherches fréquentes sans page pour y répondre</h2>
+<p class="lead">Des pages « destination » captent la demande générale, puis orientent le visiteur vers les sites du guide. Le guide ne présente que ses membres, ces pages peuvent parler de tout le territoire.</p>
+<div class="grid g4 mix">
+<div class="card rise"><div class="big"><span data-count="20000">20 000</span></div><h3>Plages de Narbonne et du littoral</h3><p class="small">Vers Leucate, Gruissan, Gouffre de l'Œil Doux</p></div>
+<div class="card rise"><div class="big"><span data-count="5300">5 300</span></div><h3>Canal du Midi en bateau</h3><p class="small">Vers Le Somail</p></div>
+<div class="card rise"><div class="big"><span data-count="4000">4 000</span></div><h3>« Que faire à Narbonne »</h3><p class="small">Vers Narbo Via, Palais-Musée, Halles, Arena</p></div>
+<div class="card rise"><div class="big"><span data-count="600">600</span></div><h3>Randonnée dans la Clape</h3><p class="small">Vers Salin de Gruissan, Terra Vinea</p></div>
+</div>
+<p class="note">Recherches par mois. Semrush, décembre 2026, croisé avec le guide 2026-2027.</p>
+</section>
+
+<section class="slide cream">
+<div class="kick">.2 Opportunité 3</div>
+<h2>Les IA cherchent exactement ce que le guide sait</h2>
+<div class="grid g2" style="align-items:center">
+<div class="card rise" style="background:var(--noir);color:var(--creme);border-color:var(--noir)"><div class="mk dk"><div class="mk-q">On passe un week-end à Narbonne en famille, qu'est-ce qu'on peut visiter ?</div><div class="mk-ans"><b>Les sites du guide, avec leurs infos pratiques</b><span>Horaires, tarifs et conseils de visite</span></div><div class="mk-src">Source : Escapades en Pays Narbonnais</div></div><p class="small">Illustration de l'objectif visé.</p></div>
+<div>
+<div class="big"><span data-count="60">60</span><small> %</small></div>
+<h3 style="margin-top:8px">des recherches où le site apparaît affichent déjà une réponse écrite par l'IA de Google</h3>
+<p class="small">740 recherches sur 1 234. ChatGPT, Gemini et Google répondent aux visiteurs en citant des sources précises et fiables : horaires, tarifs, distances, conseils.</p>
+<p style="margin-top:12px">C'est le contenu du guide depuis 30 ans. Mais aujourd'hui, il n'existe qu'en PDF et en feuilleteur : les IA ne peuvent pas le lire.</p>
+<p class="note">Pour comparaison, l'office de tourisme Côte du Midi se positionne sur plus de 11 000 recherches qui affichent une réponse IA.</p>
+</div></div>
+</section>
+
+<section class="slide light">
+<div class="kick">.2 Opportunité 4</div>
+<h2>Une demande étrangère, sans version anglaise</h2>
+<p class="lead">Recherches par mois. Sur Narbonne, la demande allemande est deux fois plus forte que la britannique.</p>
+<div id="intl"></div>
+<div class="pills" style="margin-top:10px"><span class="pill"><i style="width:12px;height:12px;border-radius:50%;background:var(--ac);display:inline-block"></i>Allemagne</span><span class="pill"><i style="width:12px;height:12px;border-radius:50%;background:var(--noisette);display:inline-block"></i>Royaume-Uni</span></div>
+<p class="note">Semrush, bases Allemagne et Royaume-Uni, décembre 2026. Aujourd'hui, le lien « English » du site ne mène nulle part.</p>
+</section>
+
+<section class="slide dark">
+<div class="kick">.3 Le dispositif</div>
+<h2>Trois temps pour rendre le guide visible</h2>
+<div class="flow" style="margin-bottom:16px">
+<div class="step rise"><em>1</em>Corriger les freins sur le site actuel<br><span class="small">Quelques jours</span></div>
+<div class="step rise"><em>2</em>Refondre le site<br><span class="small">8 à 10 semaines</span></div>
+<div class="step rise"><em>3</em>Accompagner le référencement<br><span class="small">12 mois</span></div>
+</div>
+<div class="grid g3 mix">
+<div class="card rise"><div class="ico"><svg class="i"><use href="#phone"/></svg></div><h3>La refonte</h3><p class="small">Un site pensé pour le téléphone, les sites du guide réécrits pour le web, des pages destination, la collecte d'e-mails.</p><span class="tag" style="margin-top:8px">Socle</span></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#bolt"/></svg></div><h3>Les options</h3><p class="small">Versions anglaise et allemande, composeur d'escapade, bilan de visibilité pour chaque site membre.</p><span class="tag" style="margin-top:8px">À la carte</span></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#search"/></svg></div><h3>Sur 12 mois</h3><p class="small">Des contenus chaque mois, les pages de la page 2 poussées en page 1, la présence dans les réponses des IA.</p><span class="tag" style="margin-top:8px">Par univers</span></div>
+</div>
+<p class="note">Le référencement naturel installe la visibilité dans la durée.</p>
+</section>
+
+<section class="slide light">
+<div class="kick">.3 Le socle · La refonte</div>
+<h2>Un nouveau site, contenus compris</h2>
+<div class="grid g2" style="align-items:start">
+<div><ul class="ok-l">
+<li>Audit, nouvelle organisation des pages et pages destination sur les recherches fortes</li>
+<li>Maquettes téléphone et ordinateur, validées avec vous</li>
+<li>Développement WordPress, rapide et lisible par Google dès la mise en ligne</li>
+<li>Les sites du guide 2026-2027 réécrits pour le web, thématiques et parcours</li>
+<li>Reprise de l'agenda et des actualités, anciennes adresses redirigées pour conserver les visites acquises</li>
+<li>Collecte d'e-mails et mesure d'audience</li>
+</ul></div>
+<div class="grid g2 mix">
+<div class="card hl"><div class="big"><span data-count="7900">7 900</span> €</div><h3>création, une fois</h3></div>
+<div class="card"><div class="big"><span data-count="10">10</span></div><h3>semaines maximum jusqu'à la mise en ligne</h3></div>
+<div class="card" style="grid-column:1/3"><div class="big">121,59 €</div><h3>par mois : hébergement, sécurité, mises à jour, petites modifications</h3></div>
+</div></div>
+<div class="seg" style="margin-top:16px"><div style="width:30%;background:var(--orange)">30 % commande</div><div style="width:50%;background:var(--brique)">50 % maquettes validées</div><div style="width:20%;background:var(--noir)">20 % mise en ligne</div></div>
+<p class="note">Prix HT.</p>
+</section>
+
+<section class="slide cream">
+<div class="kick">.3 Le socle · Au service des membres</div>
+<h2>Un site qui travaille pour chaque site membre</h2>
+<div class="grid g2 mix">
+<div class="card rise"><div class="ico"><svg class="i"><use href="#book"/></svg></div><h3>Des fiches qui font référence</h3><p class="small">Horaires, tarifs, accès, conseils de visite, à jour et lisibles par les machines : la meilleure page sur chaque site, pour Google comme pour les IA.</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#link"/></svg></div><h3>Des liens croisés entre membres</h3><p class="small">Chaque membre relie sa fiche depuis son propre site : un réseau de liens locaux que Google prend comme un gage de confiance pour tout le guide.</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#phone"/></svg></div><h3>Les avantages du guide sur téléphone</h3><p class="small">Les offres « sur présentation du guide » (Balnéo, Salin de La Palme, Lastours, Terra Vinea) accessibles aussi depuis le téléphone.</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#chart"/></svg></div><h3>Un bilan de visibilité par membre</h3><p class="small">Vues de la fiche, clics vers le site du membre, programmes où il apparaît : la valeur de l'adhésion, chiffrée chaque année.</p></div>
+</div>
+</section>
+
+<section class="slide light">
+<div class="kick">.3 Les options · À activer selon vos priorités</div>
+<h2>Quatre options pour aller plus loin</h2>
+<p class="lead">Chacune s'ajoute à la refonte. Cliquez sur « Ce que ça change » pour le détail.</p>
+<div class="grid g4 mix">
+<div class="card rise"><div class="ico"><svg class="i"><use href="#globe"/></svg></div><h3>Version anglaise</h3><p class="small">Pages principales et fiches des sites du guide, traduites et relues.</p><div class="big" style="margin-top:10px"><span data-count="1071">1 071</span> €</div><p class="small">une fois</p>
+<details class="adv"><summary>Ce que ça change</summary><p class="small">Le site répond enfin aux visiteurs britanniques et aux nombreux étrangers qui cherchent en anglais. Le lien « English » mène quelque part.</p></details></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#globe"/></svg></div><h3>Version allemande</h3><p class="small">Le même périmètre, pour le premier marché étranger sur Narbonne.</p><div class="big" style="margin-top:10px"><span data-count="1071">1 071</span> €</div><p class="small">une fois</p>
+<details class="adv"><summary>Ce que ça change</summary><p class="small">9 900 recherches par mois sur « Narbonne » depuis l'Allemagne : c'est le premier public étranger. À activer après l'anglais.</p></details></div>
+<div class="card hl rise"><div class="ico"><svg class="i"><use href="#map"/></svg></div><h3>Composeur d'escapade</h3><p class="small">Un programme sur mesure envoyé par e-mail, relié aux fiches des membres.</p><div class="big" style="margin-top:10px"><span data-count="2714">2 714</span> €</div><p class="small">une fois, puis 41,43 € par mois</p>
+<details class="adv"><summary>Ce que ça change</summary><p class="small">Le visiteur repart avec un séjour prêt à vivre. Vous récupérez son e-mail, et chaque membre sait combien de fois il a été choisi.</p></details></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#chart"/></svg></div><h3>Bilan par membre</h3><p class="small">Vues, clics et programmes pour chaque site, en un rapport automatique.</p><div class="big" style="margin-top:10px"><span data-count="700">700</span> €</div><p class="small">une fois</p>
+<details class="adv"><summary>Ce que ça change</summary><p class="small">La valeur de l'adhésion, chiffrée chaque année pour chaque membre. Un argument fort au moment du renouvellement.</p></details></div>
+</div>
+<p class="note">Prix HT.</p>
+</section>
+
+<section class="slide dark">
+<div class="kick">.3 Option · Le composeur d'escapade</div>
+<h2>Composer son escapade en quelques clics</h2>
+<div class="grid g2" style="align-items:center">
+<div class="phone rise"><div class="scr">
+<div class="small" style="margin:0;opacity:1;font:700 12px var(--head)">Mon escapade · 2 jours</div>
+<div class="day"><b>Jour 1</b>Matin : Narbo Via<br>Après-midi : Salin de Gruissan</div>
+<div class="day"><b>Jour 2</b>Matin : Réserve africaine de Sigean<br>Après-midi : Terra Vinea</div>
+<div class="mail"><span>votre e-mail</span><i>Recevoir</i></div>
+</div><p class="small" style="text-align:center;margin-top:8px">Aperçu d'exemple</p></div>
+<div class="grid" style="gap:10px">
+<div class="card rise"><div style="display:flex;gap:12px"><div class="ico s"><svg class="i"><use href="#sun"/></svg></div><div><h3>Pour le visiteur</h3><p class="small" style="margin:0">Il choisit ses envies ou se laisse surprendre. Il reçoit un programme jour par jour, avec la carte de son itinéraire.</p></div></div></div>
+<div class="card rise"><div style="display:flex;gap:12px"><div class="ico s"><svg class="i"><use href="#users"/></svg></div><div><h3>Pour les membres</h3><p class="small" style="margin:0">Chaque programme renvoie vers leurs fiches. On sait combien de fois chacun a été choisi.</p></div></div></div>
+<div class="card rise"><div style="display:flex;gap:12px"><div class="ico s"><svg class="i"><use href="#mail"/></svg></div><div><h3>Pour l'association</h3><p class="small" style="margin:0">Une liste d'e-mails de visiteurs intéressés, pour l'agenda et les actualités des sites.</p></div></div></div>
+</div></div>
+</section>
+
+<section class="slide light">
+<div class="kick">.3 Sur 12 mois · Comment ça marche</div>
+<h2>Le référencement, étape par étape</h2>
+<p class="lead">On travaille par « univers » : une famille de recherches qui va ensemble (le littoral, le canal du Midi, le patrimoine, préparer son séjour). Exemple avec l'univers Littoral.</p>
+<div class="flow" style="margin-bottom:14px">
+<div class="step rise"><em>1</em>On choisit l'univers<br><span class="small">Littoral : 151 600 recherches par mois</span></div>
+<div class="step rise"><em>2</em>On écrit la page qui manque<br><span class="small">« Plages de Narbonne et du littoral », 20 000 recherches par mois</span></div>
+<div class="step rise"><em>3</em>On améliore les fiches liées<br><span class="small">Gruissan, Leucate : textes, infos pratiques, liens entre pages</span></div>
+<div class="step rise"><em>4</em>On obtient des liens<br><span class="small">En priorité depuis les sites des membres</span></div>
+<div class="step rise"><em>5</em>Google fait monter la page<br><span class="small">Le visiteur arrive, puis va vers les membres</span></div>
+</div>
+<div class="grid g2 mix">
+<div class="card rise"><div style="display:flex;gap:12px"><div class="ico s"><svg class="i"><use href="#search"/></svg></div><div><h3>SEO, pour Google</h3><p class="small" style="margin:0">Chaque mois, sur chaque univers retenu : une page ou un article, l'optimisation des fiches, des liens. Plus l'univers est disputé, plus il faut de liens.</p></div></div></div>
+<div class="card rise"><div style="display:flex;gap:12px"><div class="ico s"><svg class="i"><use href="#star"/></svg></div><div><h3>GEO, pour les IA</h3><p class="small" style="margin:0">Les mêmes contenus, rédigés aussi en questions et réponses, avec des informations balisées que les machines lisent. Chaque mois, on teste si les IA citent le guide.</p></div></div></div>
+</div>
+<p class="note">Un lien, c'est un autre site qui renvoie vers le vôtre : pour Google, c'est un gage de confiance. Le réseau des membres est ici un vrai atout.</p>
+</section>
+
+<section class="slide cream">
+<div class="kick">.3 Sur 12 mois · Le principe</div>
+<h2>Vos visiteurs cherchent à deux endroits</h2>
+<div class="grid g2" style="margin-bottom:14px">
+<div class="card rise"><div class="mk"><div class="mk-bar"><svg class="i" style="width:16px;height:16px"><use href="#search"/></svg><span>salin de Gruissan</span></div><div class="mk-hit first"><i></i><u></u><b>1er</b></div><div class="mk-hit"><i></i><u></u></div></div><h3 style="margin-top:12px">Sur Google : le SEO</h3><p class="small" style="margin:0">Passer en première page quand un vacancier tape le nom d'un site du guide ou « que faire à Narbonne ».</p></div>
+<div class="card rise" style="background:var(--noir);color:var(--creme);border-color:var(--noir)"><div class="mk dk"><div class="mk-q">Quels sont les horaires de Narbo Via cet été ?</div><div class="mk-ans"><b>La réponse reprend la fiche du guide</b><span>Source citée : Escapades en Pays Narbonnais</span></div></div><h3 style="margin-top:12px">Dans les IA : le GEO</h3><p class="small" style="margin:0">Être la source citée quand un visiteur pose une question pratique à ChatGPT ou à Google.</p></div>
+</div>
+</section>
+
+<section class="slide light">
+<div class="kick">.3 Sur 12 mois · Chaque mois, pour chaque univers</div>
+<h2>Un prix par univers, selon la concurrence</h2>
+<p class="lead">Chaque mois, sur chaque univers retenu : une page ou un article, l'optimisation des fiches, et des liens depuis d'autres sites, en priorité ceux des membres. Plus un univers est disputé, plus il faut de liens.</p>
+<div class="grid g3" style="margin-bottom:14px">
+<div class="rise" style="text-align:center"><svg viewBox="0 0 160 90" style="width:100%;max-width:150px"><path d="M15 80A65 65 0 0 1 145 80" fill="none" stroke="#E6DCD4" stroke-width="14" stroke-linecap="round"/><path d="M15 80A65 65 0 0 1 145 80" fill="none" stroke="#2E7D4F" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="30 100"/><g class="ndl" style="transform-origin:80px 80px;transform:rotate(-55deg)"><path d="M80 80L80 30" stroke="#140906" stroke-width="3" stroke-linecap="round"/></g><circle cx="80" cy="80" r="6" fill="#140906"/></svg><br><span class="tag g">Ouvert</span><h3>1 à 2 liens par mois</h3><p class="small" style="margin:0">Le travail sur le site suffit presque.</p></div>
+<div class="rise" style="text-align:center"><svg viewBox="0 0 160 90" style="width:100%;max-width:150px"><path d="M15 80A65 65 0 0 1 145 80" fill="none" stroke="#E6DCD4" stroke-width="14" stroke-linecap="round"/><path d="M15 80A65 65 0 0 1 145 80" fill="none" stroke="#E8885A" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="55 100"/><g class="ndl" style="transform-origin:80px 80px;transform:rotate(5deg)"><path d="M80 80L80 30" stroke="#140906" stroke-width="3" stroke-linecap="round"/></g><circle cx="80" cy="80" r="6" fill="#140906"/></svg><br><span class="tag" style="background:#E8885A">Disputé</span><h3>2 à 3 liens par mois</h3><p class="small" style="margin:0">Plus de contenus et de liens.</p></div>
+<div class="rise" style="text-align:center"><svg viewBox="0 0 160 90" style="width:100%;max-width:150px"><path d="M15 80A65 65 0 0 1 145 80" fill="none" stroke="#E6DCD4" stroke-width="14" stroke-linecap="round"/><path d="M15 80A65 65 0 0 1 145 80" fill="none" stroke="#C03A14" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="85 100"/><g class="ndl" style="transform-origin:80px 80px;transform:rotate(58deg)"><path d="M80 80L80 30" stroke="#140906" stroke-width="3" stroke-linecap="round"/></g><circle cx="80" cy="80" r="6" fill="#140906"/></svg><br><span class="tag" style="background:#C03A14">Concurrentiel</span><h3>4 à 5 liens par mois</h3><p class="small" style="margin:0">Face à des acteurs nationaux.</p></div>
+</div>
+<p class="small" style="margin:0 0 6px">Recherches par mois et prix HT par mois pour chaque univers</p>
+<div id="univ"></div>
+<div class="card hl" style="margin-top:10px;display:flex;gap:12px;align-items:center"><div class="ico s"><svg class="i"><use href="#star"/></svg></div><div><h3 style="margin:0">Présence dans les IA : + 271 € par univers et par mois</h3><p class="small" style="margin:0">Contenus en questions et réponses, informations balisées pour les machines, test de citation chaque mois.</p></div></div>
+</section>
+
+<section class="slide light">
+<div class="kick">.4 Budget</div>
+<h2>Deux packs, en € HT</h2>
+<p class="lead">Deux exemples pour s'y retrouver. Tout peut être ajusté : ajouter, retirer ou changer une option. <button class="cta" style="margin-left:8px" id="toCfg">Composer mon pack →</button></p>
+<div class="grid g2 mix" id="packs"></div>
+<p class="note">Le site n'est pas payé au mois : il est réglé une fois, en trois temps. Le mensuel correspond à la maintenance et à l'accompagnement référencement sur 12 mois.</p>
+</section>
+
+<section class="slide cream" id="cfgSlide">
+<div class="kick">.4 Votre pack sur mesure</div>
+<h2>Composez votre pack</h2>
+<p class="lead">Cochez ce qui vous intéresse : le total se met à jour.</p>
+<div class="chips" id="pre"></div>
+<div class="cfg">
+<div class="card">
+<h3><svg class="i" style="width:18px;height:18px"><use href="#screen"/></svg>Le site</h3>
+<div class="pills"><label class="chip"><input type="checkbox" id="site">Refonte + maintenance <em>7 900 € + 121,59 €/mois</em></label></div>
+<h3><svg class="i" style="width:18px;height:18px"><use href="#bolt"/></svg>Les options <em style="font-weight:400;opacity:.7">une fois</em></h3>
+<div class="pills" id="opts"></div>
+<h3><svg class="i" style="width:18px;height:18px"><use href="#search"/></svg>Google (SEO) <em style="font-weight:400;opacity:.7">par univers et par mois</em></h3>
+<div class="pills" id="seo"></div>
+<h3><svg class="i" style="width:18px;height:18px"><use href="#star"/></svg>Assistants IA (GEO) <em style="font-weight:400;opacity:.7">271 € par univers et par mois</em></h3>
+<div class="pills" id="geo"></div>
+<p class="note">Google Ads : option complémentaire, à construire ensemble (voir plus loin).</p>
+</div>
+<div class="card hl tot">
+<h3>Votre pack</h3>
+<p class="small" style="margin:0">Une fois, site et options</p>
+<div class="big" style="font-size:28px"><span id="t3">0</span> <small>€</small></div>
+<p class="small" id="tr"></p>
+<p class="small" style="margin-top:12px">Puis chaque mois, pendant 12 mois</p>
+<div class="big" style="font-size:28px"><span id="tm">0</span> <small>€ / mois</small></div>
+<p class="small" style="margin-top:12px">Gestion de projet (6 %) : <b id="t2">0 €</b> sur l'année</p>
+<div class="big" style="font-size:24px;margin-top:12px"><span id="t4">0</span> <small>année 1</small></div>
+<p class="small">HT.</p>
+</div>
+</div>
+</section>
+
+<section class="slide dark">
+<div class="kick">.5 Mesure</div>
+<h2>Ce que l'on suit ensemble, chaque mois</h2>
+<div class="grid g2" style="align-items:center">
+<div class="card" style="padding:0;overflow:hidden;background:#fff;color:var(--noir)"><div style="background:var(--ac);color:#fff;padding:10px 16px;font:700 13px var(--head)">Bilan du mois · exemple</div>
+<div style="padding:14px"><div class="grid g4" style="gap:8px">
+<div class="kpi"><small>Pages en page 1</small><b>…</b></div>
+<div class="kpi"><small>Visites Google</small><b>…</b></div>
+<div class="kpi"><small>E-mails collectés</small><b>…</b></div>
+<div class="kpi"><small>Citations IA</small><b>… / 10</b></div></div>
+<p class="small" style="margin:10px 0 0">Position moyenne, univers Littoral</p>
+<svg viewBox="0 0 300 90" style="width:100%"><path d="M8 80L58 68L108 50L158 40L208 32L258 26L292 24" fill="none" stroke="#F85A20" stroke-width="3" class="crv" pathLength="1"/></svg>
+<p class="small" style="margin:0;font-size:11px">Maquette du bilan, sans chiffres.</p></div></div>
+<div class="grid" style="gap:8px">
+<div class="pill"><span class="ico s"><svg class="i"><use href="#pin"/></svg></span>Positions par univers, page 2 vers page 1</div>
+<div class="pill"><span class="ico s"><svg class="i"><use href="#users"/></svg></span>Visites venues de Google, France et étranger</div>
+<div class="pill"><span class="ico s"><svg class="i"><use href="#link"/></svg></span>Clics vers les sites des membres</div>
+<div class="pill"><span class="ico s"><svg class="i"><use href="#mail"/></svg></span>E-mails collectés, inscrits à l'agenda</div>
+<div class="pill"><span class="ico s"><svg class="i"><use href="#chat"/></svg></span>Citations dans les réponses des IA</div>
+<div class="pill"><span class="ico s"><svg class="i"><use href="#phone"/></svg></span>Note mobile (point de départ : 40 / 100)</div>
+</div></div>
+<p class="note">Point de départ : 840 visites Google par mois, 1 234 recherches, 0 version étrangère.</p>
+</section>
+
+<section class="slide dark">
+<div class="kick">Option complémentaire · Google Ads</div>
+<h2>Google Ads, une campagne à construire ensemble</h2>
+<p class="lead">En dehors du budget présenté. Le référencement installe la visibilité dans la durée. Les annonces Google peuvent, si vous le souhaitez, prendre le relais tout de suite sur les moments forts.</p>
+<div class="grid g2 mix" style="margin-bottom:16px">
+<div class="card rise"><div class="ico"><svg class="i"><use href="#chart"/></svg></div><h3>Notre expertise média</h3><p class="small">Un expert Google Ads evelyne : choix des recherches à cibler, budget, réglages, suivi et ajustements en continu.</p></div>
+<div class="card rise"><div class="ico"><svg class="i"><use href="#pin"/></svg></div><h3>Votre expertise terrain</h3><p class="small">Vous connaissez vos saisons, vos événements, vos publics et les priorités de vos membres : c'est ce qui donne le bon calendrier.</p></div>
+</div>
+<div class="flow">
+<div class="step rise"><em>1</em>Atelier ensemble<br><span class="small">Saisons, événements, marchés</span></div>
+<div class="step rise"><em>2</em>Proposition de campagne<br><span class="small">Cibles, calendrier, budget</span></div>
+<div class="step rise"><em>3</em>Lancement et suivi<br><span class="small">Bilan partagé</span></div>
+</div>
+<p class="note">Pistes possibles à étudier ensemble : les saisons fortes, les visiteurs allemands et britanniques en lien avec les versions traduites.</p>
+</section>
+
+<section class="slide light">
+<div class="kick">Prochaines étapes</div>
+<h2>Pour démarrer</h2>
+<div class="grid g4 mix">
+<div class="card rise"><div class="big">1</div><h3 style="margin-top:8px">Choisir</h3><p class="small">Valider ensemble les priorités, les options et le calendrier.</p></div>
+<div class="card rise"><div class="big">2</div><h3 style="margin-top:8px">Ouvrir les accès</h3><p class="small">Search Console, Google Analytics, administration et hébergement du site.</p></div>
+<div class="card rise"><div class="big">3</div><h3 style="margin-top:8px">Corriger</h3><p class="small">Lever les trois freins sur le site actuel : premier résultat mesurable.</p></div>
+<div class="card rise"><div class="big">4</div><h3 style="margin-top:8px">Lancer</h3><p class="small">Cadrer la refonte et démarrer l'accompagnement référencement et IA.</p></div>
+</div>
+
+</section>
+
+</div>
+<div class="nav"><button id="p" aria-label="Précédent">‹</button><span id="c">1</span><button id="n" aria-label="Suivant">›</button></div>
+<script>
+{
+document.documentElement.classList.add('js');
+const fm=n=>Math.round(n).toLocaleString('fr-FR');
+const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
+const rows=(arr,max,cls)=>arr.map(([l,v,c])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill ${c||cls||''}" style="width:${(v/max*100).toFixed(1)}%"></div></div><b><span data-count="${v}">${fm(v)}</span></b></div>`).join('');
+$('demand').innerHTML=rows([['Plages et villages du littoral',151600],['Vignobles, gastronomie, marchés',54100],['Canal du Midi et canaux',51600],['Patrimoine, abbayes, musées',37200],['Nature et parcs animaliers',10500],['Préparer son séjour à Narbonne',8600]],151600);
+$('compet').innerHTML=rows([['Office de tourisme Côte du Midi',77000],['Ville de Narbonne',51900],['Abbaye de Fontfroide',28400],['Salin de Gruissan',19500],['Escapades en Pays Narbonnais',840,'b']],77000);
+$('ranks').innerHTML=[['Arena Narbonne',6600,17],['Réserve africaine de Sigean',5400,11],['Gouffre de Cabrespine',3600,16],['Salin de Gruissan',2900,16],['Promenade des pontons',1600,11],['Château de l\'Hospitalet',1300,16],['Amphoralis',1000,11]].map(([l,v,p])=>`<div class="rank"><span>${l} <span class="small">· ${fm(v)}/mois</span></span><div class="lane"><span class="dot" style="left:${(p/20*100-2.5).toFixed(1)}%;--to:${(10/20*100-2.5).toFixed(1)}%"></span></div><b style="font:700 13px var(--head);text-align:right">${p}e → 1re page</b></div>`).join('');
+$('intl').innerHTML=[['Narbonne',9900,4400],['Canal du Midi',2900,1900],['Gruissan',2400,880],['Narbonne-Plage',1900,590],['Leucate',1600,480],['Canal du Midi en bateau',590,480]].map(([l,de,uk])=>`<div class="row"><span>${l}</span><div><div class="track" style="margin-bottom:4px"><div class="fill" style="width:${de/9900*100}%"></div></div><div class="track"><div class="fill n" style="width:${uk/9900*100}%"></div></div></div><b>${fm(de)}<br><span style="opacity:.6">${fm(uk)}</span></b></div>`).join('');
+const U=[['Préparer son séjour à Narbonne','Séjour',8600,'Ouvert',557,'v'],['Littoral et plages','Littoral',151600,'Disputé',843,''],['Patrimoine et musées','Patrimoine',37200,'Disputé',843,''],['Canal du Midi et bateau','Canal',51600,'Concurrentiel',1271,'b']];
+$('univ').innerHTML=U.map(([l,s,v,n,p,c])=>`<div class="row p4"><span>${l}</span><div class="track"><div class="fill ${c}" style="width:${(v/151600*100).toFixed(1)}%"></div></div><b>${fm(v)}</b><b>${fm(p)} €</b></div>`).join('');
+const O=[['en','Version anglaise',1071,0],['de','Version allemande',1071,0],['comp','Composeur d\'escapade',2714,41.43],['bil','Bilan par membre',700,0]];
+$('opts').innerHTML=O.map(([k,l,p,m])=>`<label class="chip"><input type="checkbox" class="opt" data-k="${k}">${l} <em>${fm(p)} €${m?' + 41,43 €/mois':''}</em></label>`).join('');
+$('seo').innerHTML=U.map(([l,s,v,n,p],i)=>`<label class="chip"><input type="checkbox" class="seo" data-i="${i}">${s} <em>${fm(p)} €</em></label>`).join('');
+$('geo').innerHTML=U.map(([l,s],i)=>`<label class="chip"><input type="checkbox" class="geo" data-i="${i}">${s}</label>`).join('');
+const GP=0.06,GEO=271,MAINT=121.59,SITE=7900;
+function cost(c){
+ const once=(c.site?SITE:0)+O.filter(o=>c.opts.includes(o[0])).reduce((a,o)=>a+o[2],0);
+ const monthly=(c.site?MAINT:0)+c.seo.reduce((a,i)=>a+U[i][4],0)+c.geo.length*GEO+(c.opts.includes('comp')?41.43:0)+(c.ads||0);
+ const annual=monthly*12+once,pm=annual*GP;
+ return {once,monthly,pm,year:annual+pm};
+}
+const P={e:{n:'Essentiel',d:'Démarrage : Séjour + présence dans les IA',site:true,seo:[0],geo:[0],opts:[],ads:0,w:'Un site neuf, lisible sur téléphone, et le séjour à Narbonne travaillé sur Google et dans les IA.'},
+ r:{n:'Recommandé',d:'Séjour + Littoral, IA sur les deux',site:true,seo:[0,1],geo:[0,1],opts:[],ads:0,w:'On ajoute le plus gros volume de recherches du territoire : le littoral.'}};
+const tr=o=>`30 % à la commande (${fm(o*.3)} €), 50 % aux maquettes (${fm(o*.5)} €), 20 % à la mise en ligne (${fm(o*.2)} €)`;
+const lab=c=>['Refonte',...c.seo.map(i=>'SEO '+U[i][1]),...c.geo.map(i=>'IA '+U[i][1]),...c.opts.map(k=>O.find(o=>o[0]===k)[1])];
+$('packs').innerHTML=Object.entries(P).map(([k,c])=>{const r=cost(c);return `<div class="card rise${k==='r'?' hl':''}">${k==='r'?'<span class="tag">Conseillé</span>':''}<h3>${c.n}</h3><p class="small" style="margin:0 0 6px">${c.d}</p><div style="display:grid;gap:6px;margin:8px 0"><div><span class="small" style="margin:0">Une fois, réglé en 3 temps</span><div class="big" style="font-size:26px">${fm(r.once)} <small>€</small></div><p class="small" style="margin:0">${tr(r.once)}</p></div><div><span class="small" style="margin:0">Puis, pendant 12 mois</span><div class="big" style="font-size:26px">${fm(r.monthly)} <small>€ / mois</small></div></div><p class="small" style="margin:0">Gestion de projet (6 %) : ${fm(r.pm)} €</p></div><p class="small">Total année 1 : <b>${fm(r.year)} €</b></p><div class="pills" style="margin-top:10px">${lab(c).map(x=>`<span class="pill">${x}</span>`).join('')}</div><details class="adv"><summary>Ce que ça change pour vous</summary><p class="small">${c.w}</p></details></div>`}).join('');
+$('pre').innerHTML=Object.entries(P).map(([k,c])=>`<button data-pre="${k}">Partir du pack ${c.n}</button>`).join('')+'<button data-pre="0">Tout décocher</button>';
+function calc(){
+ const c={site:$('site').checked,seo:[...all('.seo')].filter(e=>e.checked).map(e=>+e.dataset.i),geo:[...all('.geo')].filter(e=>e.checked).map(e=>+e.dataset.i),opts:[...all('.opt')].filter(e=>e.checked).map(e=>e.dataset.k)};
+ const r=cost(c);
+ $('tm').textContent=fm(r.monthly);$('t2').textContent=fm(r.pm)+' €';$('t3').textContent=fm(r.once);$('tr').textContent=r.once?tr(r.once):'';$('t4').textContent=fm(r.year)+' €';
+}
+function setPre(k){
+ all('.cfg input[type=checkbox]').forEach(e=>e.checked=false);
+ const c=P[k];
+ if(c){$('site').checked=c.site;c.seo.forEach(i=>all('.seo')[i].checked=true);c.geo.forEach(i=>all('.geo')[i].checked=true);c.opts.forEach(x=>document.querySelector(`.opt[data-k="${x}"]`).checked=true)}
+ calc();
+}
+all('.cfg input').forEach(e=>e.addEventListener('input',calc));
+all('#pre button').forEach(b=>b.onclick=()=>setPre(b.dataset.pre));
+setPre('r');
+const d=$('deck'),s=d.querySelectorAll('.slide'),cc=$('c');
+const idx=()=>Math.round(d.scrollLeft/d.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(s.length-1,i));d.scrollTo({left:i*d.clientWidth,behavior:'smooth'})};
+$('p').onclick=()=>go(idx()-1);$('n').onclick=()=>go(idx()+1);
+$('toCfg').onclick=()=>go([...s].indexOf($('cfgSlide')));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+function count(el){const t=parseFloat(el.dataset.count);let st=null;if(!isFinite(t))return;
+ const f=ts=>{if(!st)st=ts;const p=Math.min(1,(ts-st)/1400),e=1-(1-p)**3;el.textContent=fm(t*e);if(p<1)requestAnimationFrame(f);else el.textContent=fm(t)};requestAnimationFrame(f)}
+function enter(sl){if(sl.classList.contains('in'))return;sl.classList.add('in');sl.querySelectorAll('[data-count]').forEach(count)}
+function upd(){const i=idx();cc.textContent=(i+1)+' / '+s.length;enter(s[i])}
+let t;d.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,120)});
+upd();
+}
+</script>
+</body>
+</html>
